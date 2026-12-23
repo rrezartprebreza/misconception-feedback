@@ -8,18 +8,26 @@ paper=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 cd "$(dirname "$0")/.."
 out=study-data/synthetic-results
 export STUDY_LANGUAGE=java LLM_FALLBACK_MODELS=""
+export SPRING_AI_RETRY_MAX_ATTEMPTS=3
+unfinished=0
 args="--study.pilot.gold-file=src/main/resources/pilot/synthetic-gold-java.json --study.pilot.results-dir=$out"
 done_already() { ls "$out"/java-*"$1"*.json >/dev/null 2>&1; }
 for model in openai/gpt-oss-20b qwen/qwen3.8-27b openai/gpt-oss-120b; do
   if done_already "${model#*/}"; then echo "== $model already done, skipping"; continue; fi
   echo "== $model (about 25 minutes on the free Groq plan)"
-  OPENAI_MODEL=$model mvn -q -Popenai spring-boot:run -Dspring-boot.run.profiles=pilot -Dspring-boot.run.arguments="$args"
+  OPENAI_MODEL=$model mvn -q -Popenai spring-boot:run -Dspring-boot.run.profiles=pilot -Dspring-boot.run.arguments="$args" ||
+    { echo "== $model not finished. Its answers so far are saved."; unfinished=1; }
 done
 if done_already qwen2.5-coder; then
   echo "== qwen2.5-coder:7b already done, skipping"
 else
   echo "== qwen2.5-coder:7b (local)"
-  OLLAMA_MODEL=qwen2.5-coder:7b mvn -q spring-boot:run -Dspring-boot.run.profiles=pilot -Dspring-boot.run.arguments="$args --study.pilot.pause-ms=0"
+  OLLAMA_MODEL=qwen2.5-coder:7b mvn -q spring-boot:run -Dspring-boot.run.profiles=pilot -Dspring-boot.run.arguments="$args --study.pilot.pause-ms=0" ||
+    { echo "== the local model did not finish. Its answers so far are saved."; unfinished=1; }
+fi
+if [ "$unfinished" -ne 0 ]; then
+  echo "Not finished. Run the same command again later (the Groq daily limit needs about a day)."
+  exit 1
 fi
 python3 scripts/plot_results.py "$out"
 python3 scripts/fill_paper.py "$paper" "$out"

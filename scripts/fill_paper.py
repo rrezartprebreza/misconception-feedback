@@ -41,7 +41,10 @@ unread = {}
 for key, name in MODELS:
     for f in glob.glob(os.path.join(res, "unparsed-*" + key + "*.txt")):
         unread[name] = int(open(f).read())
-dates = sorted({r["createdAt"][:10] for r in runs.values()})
+days = {r["createdAt"][:10] for r in runs.values()}
+for f in glob.glob(os.path.join(res, "partial-*.jsonl")):
+    days |= {json.loads(line)["at"][:10] for line in open(f) if line.strip().endswith("}")}
+dates = sorted(days)
 
 d = docx.Document(src)
 P = list(d.paragraphs)
