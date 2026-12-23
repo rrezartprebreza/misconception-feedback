@@ -8,7 +8,7 @@ paper=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 cd "$(dirname "$0")/.."
 out=study-data/synthetic-results
 export STUDY_LANGUAGE=java LLM_FALLBACK_MODELS=""
-export SPRING_AI_RETRY_MAX_ATTEMPTS=3
+export SPRING_AI_RETRY_MAX_ATTEMPTS=5
 unfinished=0
 args="--study.pilot.gold-file=src/main/resources/pilot/synthetic-gold-java.json --study.pilot.results-dir=$out"
 done_already() { ls "$out"/java-*"$1"*.json >/dev/null 2>&1; }
