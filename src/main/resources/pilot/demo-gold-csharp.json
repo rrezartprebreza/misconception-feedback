@@ -1,0 +1,126 @@
+[
+  {
+    "id": "DEMO-csharp-01",
+    "task": "Write a C# method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void InsertAfter(Node node, int v) {\n    Node added = new Node(v);\n    added.Next = node.Next;\n    node.Next = added;\n}",
+    "explanation": "The new node points to what came after, so the rest of the list stays connected.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-02",
+    "task": "Write a C# method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void InsertAfter(Node node, int v) {\n    Node added = new Node(v);\n    node.Next = added;\n    added.Next = node.Next;\n}",
+    "explanation": "I link the new node in and then give it the old next node.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-03",
+    "task": "Write a C# method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void InsertAfter(Node node, int v) {\n    Node backup = node;\n    Node added = new Node(v);\n    node.Next = added;\n    added.Next = backup.Next;\n}",
+    "explanation": "backup keeps a copy of the node as it was, so backup.Next is still the old next node.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "DEMO-csharp-04",
+    "task": "Write a C# method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void InsertAfter(Node node, int v) {\n    node.Next = new Node(v, node.Next);\n}",
+    "explanation": "The constructor receives the old next node before I overwrite the link.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-05",
+    "task": "Write a C# method that removes all negative numbers from a List<int>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void RemoveNegatives(List<int> list) {\n    list.RemoveAll(x => x < 0);\n}",
+    "explanation": "RemoveAll handles the iteration itself.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-06",
+    "task": "Write a C# method that removes all negative numbers from a List<int>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void RemoveNegatives(List<int> list) {\n    foreach (int x in list) {\n        if (x < 0) list.Remove(x);\n    }\n}",
+    "explanation": "It visits every element once, so removing inside the loop is fine.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "DEMO-csharp-07",
+    "task": "Write a C# method that removes all negative numbers from a List<int>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void RemoveNegatives(List<int> list) {\n    for (int i = list.Count - 1; i >= 0; i--) {\n        if (list[i] < 0) list.RemoveAt(i);\n    }\n}",
+    "explanation": "Going backwards means removing does not shift the items I still have to check.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-08",
+    "task": "Write a C# method that removes all negative numbers from a List<int>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void RemoveNegatives(List<int> list) {\n    var kept = list.Where(x => x >= 0).ToList();\n    list.Clear();\n    list.AddRange(kept);\n}",
+    "explanation": "I build the filtered list first, so nothing changes while it is being read.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-09",
+    "task": "Implement binary search on a sorted int array in C#. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int Search(int[] a, int k) {\n    int lo = 0, hi = a.Length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1; else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "Every pass removes mid from the range, so the range gets smaller until it is empty.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-10",
+    "task": "Implement binary search on a sorted int array in C#. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int Search(int[] a, int k) {\n    int lo = 0, hi = a.Length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid; else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
+    "explanation": "It halves the range each time, so it must stop.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "DEMO-csharp-11",
+    "task": "Implement binary search on a sorted int array in C#. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int Search(int[] a, int k) {\n    int lo = 0, hi = a.Length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < k) lo = mid + 1; else hi = mid;\n    }\n    return lo < a.Length && a[lo] == k ? lo : -1;\n}",
+    "explanation": "hi is one past the end. lo moves past mid or hi drops to mid, which is below hi.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-12",
+    "task": "Implement binary search on a sorted int array in C#. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int Search(int[] a, int k) {\n    int lo = 0, hi = a.Length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid; else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Moving lo or hi to mid always makes the interval shorter.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "DEMO-csharp-13",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint Count(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n    {\n        for (int j = 1; j < n; j *= 2)\n        {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int Count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The outer loop runs n times and the inner one about log n times, so O(n log n).",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-14",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint Count(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n    {\n        for (int j = 1; j < n; j *= 2)\n        {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int Count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "There are two nested loops, so it is O(n^2).",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "DEMO-csharp-15",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint Count(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n    {\n        for (int j = 1; j < n; j *= 2)\n        {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int Count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "j doubles, so the inner loop is logarithmic. Total n log n.",
+    "labels": []
+  },
+  {
+    "id": "DEMO-csharp-16",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint Count(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n    {\n        for (int j = 1; j < n; j *= 2)\n        {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int Count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Both loops go up to n, which gives n times n.",
+    "labels": [
+      "M04"
+    ]
+  }
+]

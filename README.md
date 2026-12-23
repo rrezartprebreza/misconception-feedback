@@ -231,3 +231,7 @@ Get ethics approval and consent before using real student work. Check the model 
 ## Licence
 
 Free to use, change and share under the [MIT licence](LICENSE). Contributions are welcome, especially new misconceptions, exercises and languages, and instructor-labelled data (anonymised).
+
+## Demo data
+
+`src/main/resources/pilot/demo-gold-java.json` and `demo-gold-csharp.json` hold 16 answers each, written and labelled by an AI assistant (ids start with `DEMO-`). They are for testing the pipeline only. They are not student work and their scores must not be reported as study results.
