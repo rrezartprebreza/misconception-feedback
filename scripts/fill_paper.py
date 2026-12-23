@@ -13,7 +13,7 @@ runs = {}
 for f in sorted(glob.glob(os.path.join(res, "*.json"))):  # the newest file of a model wins
     r = json.load(open(f))
     for key, name in MODELS:
-        if key in r["model"]:
+        if key in r["model"].replace(":", "-"):
             runs[name] = r
 missing = [n for _, n in MODELS if n not in runs]
 if missing:
@@ -39,7 +39,8 @@ conclusion = (f"On these constructed answers, {best} had the highest F1 ({f1[bes
               "read per model and per misconception, and confirmed on real student answers.")
 unread = {}
 for key, name in MODELS:
-    for f in glob.glob(os.path.join(res, "unparsed-*" + key + "*.txt")):
+    for f in glob.glob(os.path.join(res, "unparsed-*" + key + "*.txt")) + glob.glob(
+            os.path.join(res, "unparsed-" + key.replace("-20b", "_20b") + ".txt")):
         unread[name] = int(open(f).read())
 days = {r["createdAt"][:10] for r in runs.values()}
 for f in glob.glob(os.path.join(res, "partial-*.jsonl")):
@@ -71,7 +72,17 @@ put("Conclusions.", conclusion + " Synthetic answers describe model behaviour, n
 put("Labelling.", "Each answer has the intended label set when it was generated. The labels were not "
     "independently verified by a second rater.", "Labelling.")
 m = next(p for p in P if p.text.startswith("Models."))
-put("Models.", m.text[len("Models. "):].replace("[Run dates.]", "Runs took place on " + ", ".join(dates) + "."), "Models.")
+text = m.text[len("Models. "):].replace("[Run dates.]", "Runs took place on " + ", ".join(dates) + ".")
+if runs["gpt-oss-20b"]["model"] == "gpt-oss:20b":
+    for old, new in [("Three are served through Groq", "Two are served through Groq"),
+                     ("gpt-oss-20b, qwen3.8-27b and gpt-oss-120b. The fourth, qwen2.5-coder 7B, runs",
+                      "qwen3.8-27b and gpt-oss-120b. The other two, gpt-oss-20b and qwen2.5-coder 7B, run"),
+                     ("openai/gpt-oss-20b, qwen/qwen3.8-27b and openai/gpt-oss-120b on Groq, and qwen2.5-coder:7b on Ollama",
+                      "qwen/qwen3.8-27b and openai/gpt-oss-120b on Groq, and gpt-oss:20b and qwen2.5-coder:7b on Ollama")]:
+        if old not in text:
+            sys.exit("Models paragraph differs from the expected text: " + old)
+        text = text.replace(old, new)
+put("Models.", text, "Models.")
 put("RQ1 and RQ2", f"Table 2 and Figure 2 give the results for each model. {best} had the highest micro F1 "
     f"({f1[best]:.2f}) and {worst} the lowest ({f1[worst]:.2f}).", "RQ1 and RQ2: overall accuracy.")
 put("RQ3: by", f"Table 3 and Figure 3 give the results by misconception. Averaged over models, {easy} was detected "
