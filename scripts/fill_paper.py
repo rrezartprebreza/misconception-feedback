@@ -37,6 +37,10 @@ summary = (f"Micro F1 ranged from {f1[worst]:.2f} ({worst}) to {f1[best]:.2f} ({
            f"and {max(fa.values())}.")
 conclusion = (f"On these constructed answers, {best} had the highest F1 ({f1[best]:.2f}). Accuracy should be "
               "read per model and per misconception, and confirmed on real student answers.")
+unread = {}
+for key, name in MODELS:
+    for f in glob.glob(os.path.join(res, "unparsed-*" + key + "*.txt")):
+        unread[name] = int(open(f).read())
 dates = sorted({r["createdAt"][:10] for r in runs.values()})
 
 d = docx.Document(src)
@@ -71,7 +75,9 @@ put("RQ3: by", f"Table 3 and Figure 3 give the results by misconception. Average
     f"best ({mean[easy]:.2f}) and {hard} worst ({mean[hard]:.2f}).", "RQ3: by misconception.")
 put("Error analysis.", "Correct answers flagged, out of 80: " + "; ".join(f"{n}, {fa[n]}" for n in names) +
     ". Missed misconception cases: " + "; ".join(
-        f"{n}, {sum(v.get('falseNegatives', 0) for v in runs[n]['perMisconception'].values())}" for n in names) + ".",
+        f"{n}, {sum(v.get('falseNegatives', 0) for v in runs[n]['perMisconception'].values())}" for n in names) + "." +
+    " Unreadable replies were requested again, up to four attempts; answers still unreadable and counted "
+    "as no detection: " + "; ".join(f"{n}, {unread.get(n, 0)}" for n in names) + ".",
     "Error analysis.")
 picture("Figure 2.", "f1_by_model.png", "Figure 2. Micro F1 of each model.")
 picture("Figure 3.", "f1_by_misconception.png", "Figure 3. F1 per misconception.")

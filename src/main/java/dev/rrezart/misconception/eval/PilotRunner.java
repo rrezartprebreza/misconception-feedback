@@ -1,7 +1,10 @@
 package dev.rrezart.misconception.eval;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.rrezart.misconception.model.Match;
+import dev.rrezart.misconception.model.Submission;
 import dev.rrezart.misconception.config.ModelLabel;
 import dev.rrezart.misconception.language.LanguageContext;
 import dev.rrezart.misconception.language.LanguageRegistry;
@@ -27,6 +30,8 @@ import java.util.List;
 @Component
 @Profile("pilot")
 public class PilotRunner implements CommandLineRunner {
+
+    private static final int ATTEMPTS = 4;
 
     private final LanguageContext context;
     private final ObjectMapper mapper;
@@ -60,18 +65,52 @@ public class PilotRunner implements CommandLineRunner {
                     pauseMillis, Math.max(1, items.size() * pauseMillis / 60_000));
         }
         int[] done = {0};
+        int[] unparsed = {0};
         PilotEvaluator.Detailed detailed = PilotEvaluator.evaluateDetailed(items, submission -> {
             if (done[0] > 0 && pauseMillis > 0) {
                 pause(pauseMillis);
             }
-            var matches = context.feedback().detectOnly(submission);
+            var matches = detectWithRetry(submission, unparsed);
             done[0]++;
             System.out.println("  answer " + done[0] + "/" + items.size());
             return matches;
         }, context.catalogue());
         System.out.println(PilotEvaluator.formatDetailed(detailed));
+        Path note = Path.of(resultsDir).resolve("unparsed-" + modelLabel.replaceAll("[^A-Za-z0-9._-]", "_") + ".txt");
+        Files.createDirectories(note.getParent());
+        Files.writeString(note, String.valueOf(unparsed[0]));
+        System.out.println("Answers with no readable reply after " + ATTEMPTS + " attempts: " + unparsed[0]);
         Path saved = ResultsWriter.write(mapper, Path.of(resultsDir), language.id(), modelLabel, Instant.now(), detailed);
         System.out.println("Saved " + saved + " (and a .txt summary next to it). Model label: " + modelLabel);
+    }
+
+    /**
+     * A model sometimes returns cut-off or invalid JSON. Ask again; if every attempt is unreadable, count the
+     * answer as "nothing detected" and count it, so the number can be reported. Other errors still stop the run.
+     */
+    private List<Match> detectWithRetry(Submission submission, int[] unparsed) {
+        for (int attempt = 1; attempt <= ATTEMPTS; attempt++) {
+            try {
+                return context.feedback().detectOnly(submission);
+            } catch (RuntimeException e) {
+                if (!isUnreadableReply(e)) {
+                    throw e;
+                }
+                System.out.println("  unreadable reply, attempt " + attempt + " of " + ATTEMPTS);
+                pause(pauseMillis);
+            }
+        }
+        unparsed[0]++;
+        return List.of();
+    }
+
+    private static boolean isUnreadableReply(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            if (t instanceof JsonProcessingException) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void pause(long millis) {
