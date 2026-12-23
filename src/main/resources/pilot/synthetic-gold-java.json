@@ -1,86 +1,1282 @@
 [
   {
-    "id": "S01",
-    "task": "Insert a new node after node a in a singly linked list.",
-    "code": "Node a = new Node(1);\nNode b = a;\nb.next = new Node(2);\nSystem.out.println(a.next); // expected: null",
-    "explanation": "b is a separate copy of a, so changing b.next does not change a.",
-    "labels": ["M01"]
-  },
-  {
-    "id": "S02",
-    "task": "Check whether the entered user name is admin.",
-    "code": "String name = scanner.nextLine();\nif (name == \"admin\") {\n    grantAccess();\n}",
-    "explanation": "The == operator checks whether the two texts are the same.",
-    "labels": ["M02"]
-  },
-  {
-    "id": "S03",
-    "task": "Implement binary search on a sorted int array.",
-    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid; else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
-    "explanation": "It halves the range each time until one element is left.",
-    "labels": ["M03"]
-  },
-  {
-    "id": "S04",
-    "task": "State the running time of the method below.",
-    "code": "for (int i = 0; i < n; i++) {\n    for (int j = 0; j < 10; j++) {\n        count++;\n    }\n}",
-    "explanation": "There are two nested loops, so the running time is O(n^2).",
-    "labels": ["M04"]
-  },
-  {
-    "id": "S05",
-    "task": "Explain the cost of looking up a key in a HashMap that holds one million keys.",
-    "code": "Map<String, Integer> map = new HashMap<>();\nint v = map.get(key);",
-    "explanation": "HashMap lookup is O(1) in every case, even if all keys land in the same bucket.",
-    "labels": ["M05"]
-  },
-  {
-    "id": "S06",
-    "task": "State the cost of inserting the keys 1, 2, 3, ..., n in this order into a binary search tree.",
-    "code": "for (int k = 1; k <= n; k++) {\n    root = insert(root, k);\n}",
-    "explanation": "A binary search tree insert is O(log n), so the total is O(n log n).",
-    "labels": ["M06"]
-  },
-  {
-    "id": "S07",
-    "task": "Write a recursive method that returns n factorial.",
-    "code": "int fact(int n) {\n    return n * fact(n - 1);\n}",
-    "explanation": "It keeps multiplying n by the factorial of the number below until it reaches 1.",
-    "labels": ["M07"]
-  },
-  {
-    "id": "S08",
-    "task": "Remove all negative numbers from a list.",
-    "code": "for (Integer x : numbers) {\n    if (x < 0) {\n        numbers.remove(x);\n    }\n}",
-    "explanation": "The loop visits every element and removes the negative ones.",
-    "labels": ["M08"]
-  },
-  {
-    "id": "S09",
-    "task": "Implement binary search on a sorted int array.",
-    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1; else hi = mid - 1;\n    }\n    return -1;\n}",
-    "explanation": "Each step discards at least one element, so the interval shrinks and the loop ends.",
+    "id": "SYN-001",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node n = new Node(v);\n    n.next = node.next;\n    node.next = n;\n}",
+    "explanation": "The rest of the list is attached to the new node, so nothing is lost.",
     "labels": []
   },
   {
-    "id": "S10",
-    "task": "Remove all negative numbers from a list.",
-    "code": "Iterator<Integer> it = numbers.iterator();\nwhile (it.hasNext()) {\n    if (it.next() < 0) {\n        it.remove();\n    }\n}",
-    "explanation": "Iterator.remove is the safe way to delete while looping.",
+    "id": "SYN-002",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    node.next = new Node(v, node.next);\n}",
+    "explanation": "The rest of the list is attached to the new node, so nothing is lost.",
     "labels": []
   },
   {
-    "id": "S11",
-    "task": "Check whether the entered user name is admin.",
-    "code": "String name = scanner.nextLine();\nif (\"admin\".equals(name)) {\n    grantAccess();\n}",
-    "explanation": "equals compares the characters, while == would compare references.",
+    "id": "SYN-003",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node rest = node.next;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = rest;\n}",
+    "explanation": "The rest of the list is attached to the new node, so nothing is lost.",
     "labels": []
   },
   {
-    "id": "S12",
-    "task": "Remove every entry equal to \"a\" from a list of strings.",
-    "code": "for (String s : items) {\n    if (s == \"a\") {\n        items.remove(s);\n    }\n}",
-    "explanation": "Each string is compared to a and removed if it matches.",
-    "labels": ["M02", "M08"]
+    "id": "SYN-004",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node item = new Node(v, node.next);\n    node.next = item;\n}",
+    "explanation": "The rest of the list is attached to the new node, so nothing is lost.",
+    "labels": []
+  },
+  {
+    "id": "SYN-005",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node n = new Node(v);\n    n.next = node.next;\n    node.next = n;\n}",
+    "explanation": "I keep the old next reference before the link changes.",
+    "labels": []
+  },
+  {
+    "id": "SYN-006",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    node.next = new Node(v, node.next);\n}",
+    "explanation": "I keep the old next reference before the link changes.",
+    "labels": []
+  },
+  {
+    "id": "SYN-007",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node rest = node.next;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = rest;\n}",
+    "explanation": "I keep the old next reference before the link changes.",
+    "labels": []
+  },
+  {
+    "id": "SYN-008",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node item = new Node(v, node.next);\n    node.next = item;\n}",
+    "explanation": "I keep the old next reference before the link changes.",
+    "labels": []
+  },
+  {
+    "id": "SYN-009",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node n = new Node(v);\n    n.next = node.next;\n    node.next = n;\n}",
+    "explanation": "Only two links change, the one out of the node and the one out of the new node.",
+    "labels": []
+  },
+  {
+    "id": "SYN-010",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    node.next = new Node(v, node.next);\n}",
+    "explanation": "Only two links change, the one out of the node and the one out of the new node.",
+    "labels": []
+  },
+  {
+    "id": "SYN-011",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node rest = node.next;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = rest;\n}",
+    "explanation": "Only two links change, the one out of the node and the one out of the new node.",
+    "labels": []
+  },
+  {
+    "id": "SYN-012",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node item = new Node(v, node.next);\n    node.next = item;\n}",
+    "explanation": "Only two links change, the one out of the node and the one out of the new node.",
+    "labels": []
+  },
+  {
+    "id": "SYN-013",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node n = new Node(v);\n    n.next = node.next;\n    node.next = n;\n}",
+    "explanation": "The new node sits between the given node and its old successor.",
+    "labels": []
+  },
+  {
+    "id": "SYN-014",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    node.next = new Node(v, node.next);\n}",
+    "explanation": "The new node sits between the given node and its old successor.",
+    "labels": []
+  },
+  {
+    "id": "SYN-015",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node rest = node.next;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = rest;\n}",
+    "explanation": "The new node sits between the given node and its old successor.",
+    "labels": []
+  },
+  {
+    "id": "SYN-016",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node item = new Node(v, node.next);\n    node.next = item;\n}",
+    "explanation": "The new node sits between the given node and its old successor.",
+    "labels": []
+  },
+  {
+    "id": "SYN-017",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node n = new Node(v);\n    n.next = node.next;\n    node.next = n;\n}",
+    "explanation": "If node is the last one, next is null and that still works.",
+    "labels": []
+  },
+  {
+    "id": "SYN-018",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    node.next = new Node(v, node.next);\n}",
+    "explanation": "If node is the last one, next is null and that still works.",
+    "labels": []
+  },
+  {
+    "id": "SYN-019",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node rest = node.next;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = rest;\n}",
+    "explanation": "If node is the last one, next is null and that still works.",
+    "labels": []
+  },
+  {
+    "id": "SYN-020",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node item = new Node(v, node.next);\n    node.next = item;\n}",
+    "explanation": "If node is the last one, next is null and that still works.",
+    "labels": []
+  },
+  {
+    "id": "SYN-021",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node copy = node;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = copy.next;\n}",
+    "explanation": "The second variable is a copy of the node, so it keeps the old link.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-022",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node old = node;\n    node.next = new Node(v);\n    node.next.next = old.next;\n}",
+    "explanation": "The second variable is a copy of the node, so it keeps the old link.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-023",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node saved = node;\n    Node item = new Node(v);\n    saved.next = item;\n    item.next = node.next;\n}",
+    "explanation": "The second variable is a copy of the node, so it keeps the old link.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-024",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node temp = node;\n    temp.next = new Node(v);\n    temp.next.next = node.next;\n}",
+    "explanation": "The second variable is a copy of the node, so it keeps the old link.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-025",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node copy = node;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = copy.next;\n}",
+    "explanation": "Changing one variable does not change the other, so the old next is safe.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-026",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node old = node;\n    node.next = new Node(v);\n    node.next.next = old.next;\n}",
+    "explanation": "Changing one variable does not change the other, so the old next is safe.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-027",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node saved = node;\n    Node item = new Node(v);\n    saved.next = item;\n    item.next = node.next;\n}",
+    "explanation": "Changing one variable does not change the other, so the old next is safe.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-028",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node temp = node;\n    temp.next = new Node(v);\n    temp.next.next = node.next;\n}",
+    "explanation": "Changing one variable does not change the other, so the old next is safe.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-029",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node copy = node;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = copy.next;\n}",
+    "explanation": "I saved the node first, which stores its next value as it was before.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-030",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node old = node;\n    node.next = new Node(v);\n    node.next.next = old.next;\n}",
+    "explanation": "I saved the node first, which stores its next value as it was before.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-031",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node saved = node;\n    Node item = new Node(v);\n    saved.next = item;\n    item.next = node.next;\n}",
+    "explanation": "I saved the node first, which stores its next value as it was before.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-032",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node temp = node;\n    temp.next = new Node(v);\n    temp.next.next = node.next;\n}",
+    "explanation": "I saved the node first, which stores its next value as it was before.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-033",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node copy = node;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = copy.next;\n}",
+    "explanation": "The backup stays the same while I edit the original node.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-034",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node old = node;\n    node.next = new Node(v);\n    node.next.next = old.next;\n}",
+    "explanation": "The backup stays the same while I edit the original node.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-035",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node saved = node;\n    Node item = new Node(v);\n    saved.next = item;\n    item.next = node.next;\n}",
+    "explanation": "The backup stays the same while I edit the original node.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-036",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node temp = node;\n    temp.next = new Node(v);\n    temp.next.next = node.next;\n}",
+    "explanation": "The backup stays the same while I edit the original node.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-037",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node copy = node;\n    Node n = new Node(v);\n    node.next = n;\n    n.next = copy.next;\n}",
+    "explanation": "Two variables mean two separate nodes, so I can read the old next later.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-038",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node old = node;\n    node.next = new Node(v);\n    node.next.next = old.next;\n}",
+    "explanation": "Two variables mean two separate nodes, so I can read the old next later.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-039",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node saved = node;\n    Node item = new Node(v);\n    saved.next = item;\n    item.next = node.next;\n}",
+    "explanation": "Two variables mean two separate nodes, so I can read the old next later.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-040",
+    "task": "Write a Java method that inserts a new node with value v directly after a given node in a singly linked list. Then explain, in two or three sentences, what happens to the nodes that were already in the list.",
+    "code": "void insertAfter(Node node, int v) {\n    Node temp = node;\n    temp.next = new Node(v);\n    temp.next.next = node.next;\n}",
+    "explanation": "Two variables mean two separate nodes, so I can read the old next later.",
+    "labels": [
+      "M01"
+    ]
+  },
+  {
+    "id": "SYN-041",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    list.removeIf(x -> x < 0);\n}",
+    "explanation": "Every negative value is removed and no element is skipped.",
+    "labels": []
+  },
+  {
+    "id": "SYN-042",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    Iterator<Integer> it = list.iterator();\n    while (it.hasNext()) {\n        if (it.next() < 0) it.remove();\n    }\n}",
+    "explanation": "Every negative value is removed and no element is skipped.",
+    "labels": []
+  },
+  {
+    "id": "SYN-043",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int i = list.size() - 1; i >= 0; i--) {\n        if (list.get(i) < 0) list.remove(i);\n    }\n}",
+    "explanation": "Every negative value is removed and no element is skipped.",
+    "labels": []
+  },
+  {
+    "id": "SYN-044",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    List<Integer> kept = new ArrayList<>();\n    for (Integer x : list) {\n        if (x >= 0) kept.add(x);\n    }\n    list.clear();\n    list.addAll(kept);\n}",
+    "explanation": "Every negative value is removed and no element is skipped.",
+    "labels": []
+  },
+  {
+    "id": "SYN-045",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    list.removeIf(x -> x < 0);\n}",
+    "explanation": "The way I go through the list is safe with removal.",
+    "labels": []
+  },
+  {
+    "id": "SYN-046",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    Iterator<Integer> it = list.iterator();\n    while (it.hasNext()) {\n        if (it.next() < 0) it.remove();\n    }\n}",
+    "explanation": "The way I go through the list is safe with removal.",
+    "labels": []
+  },
+  {
+    "id": "SYN-047",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int i = list.size() - 1; i >= 0; i--) {\n        if (list.get(i) < 0) list.remove(i);\n    }\n}",
+    "explanation": "The way I go through the list is safe with removal.",
+    "labels": []
+  },
+  {
+    "id": "SYN-048",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    List<Integer> kept = new ArrayList<>();\n    for (Integer x : list) {\n        if (x >= 0) kept.add(x);\n    }\n    list.clear();\n    list.addAll(kept);\n}",
+    "explanation": "The way I go through the list is safe with removal.",
+    "labels": []
+  },
+  {
+    "id": "SYN-049",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    list.removeIf(x -> x < 0);\n}",
+    "explanation": "The positions that I still have to visit are not disturbed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-050",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    Iterator<Integer> it = list.iterator();\n    while (it.hasNext()) {\n        if (it.next() < 0) it.remove();\n    }\n}",
+    "explanation": "The positions that I still have to visit are not disturbed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-051",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int i = list.size() - 1; i >= 0; i--) {\n        if (list.get(i) < 0) list.remove(i);\n    }\n}",
+    "explanation": "The positions that I still have to visit are not disturbed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-052",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    List<Integer> kept = new ArrayList<>();\n    for (Integer x : list) {\n        if (x >= 0) kept.add(x);\n    }\n    list.clear();\n    list.addAll(kept);\n}",
+    "explanation": "The positions that I still have to visit are not disturbed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-053",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    list.removeIf(x -> x < 0);\n}",
+    "explanation": "An empty list or a list with no negatives stays as it is.",
+    "labels": []
+  },
+  {
+    "id": "SYN-054",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    Iterator<Integer> it = list.iterator();\n    while (it.hasNext()) {\n        if (it.next() < 0) it.remove();\n    }\n}",
+    "explanation": "An empty list or a list with no negatives stays as it is.",
+    "labels": []
+  },
+  {
+    "id": "SYN-055",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int i = list.size() - 1; i >= 0; i--) {\n        if (list.get(i) < 0) list.remove(i);\n    }\n}",
+    "explanation": "An empty list or a list with no negatives stays as it is.",
+    "labels": []
+  },
+  {
+    "id": "SYN-056",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    List<Integer> kept = new ArrayList<>();\n    for (Integer x : list) {\n        if (x >= 0) kept.add(x);\n    }\n    list.clear();\n    list.addAll(kept);\n}",
+    "explanation": "An empty list or a list with no negatives stays as it is.",
+    "labels": []
+  },
+  {
+    "id": "SYN-057",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    list.removeIf(x -> x < 0);\n}",
+    "explanation": "Two negatives next to each other are both handled.",
+    "labels": []
+  },
+  {
+    "id": "SYN-058",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    Iterator<Integer> it = list.iterator();\n    while (it.hasNext()) {\n        if (it.next() < 0) it.remove();\n    }\n}",
+    "explanation": "Two negatives next to each other are both handled.",
+    "labels": []
+  },
+  {
+    "id": "SYN-059",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int i = list.size() - 1; i >= 0; i--) {\n        if (list.get(i) < 0) list.remove(i);\n    }\n}",
+    "explanation": "Two negatives next to each other are both handled.",
+    "labels": []
+  },
+  {
+    "id": "SYN-060",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    List<Integer> kept = new ArrayList<>();\n    for (Integer x : list) {\n        if (x >= 0) kept.add(x);\n    }\n    list.clear();\n    list.addAll(kept);\n}",
+    "explanation": "Two negatives next to each other are both handled.",
+    "labels": []
+  },
+  {
+    "id": "SYN-061",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer x : list) {\n        if (x < 0) list.remove(x);\n    }\n}",
+    "explanation": "The for-each loop visits each element, so I can remove the negative ones directly.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-062",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int x : list) {\n        if (x < 0) list.remove(Integer.valueOf(x));\n    }\n}",
+    "explanation": "The for-each loop visits each element, so I can remove the negative ones directly.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-063",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer item : list) {\n        if (item < 0) {\n            list.remove(item);\n        }\n    }\n}",
+    "explanation": "The for-each loop visits each element, so I can remove the negative ones directly.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-064",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer n : list) {\n        if (n.intValue() < 0) list.remove(n);\n    }\n}",
+    "explanation": "The for-each loop visits each element, so I can remove the negative ones directly.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-065",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer x : list) {\n        if (x < 0) list.remove(x);\n    }\n}",
+    "explanation": "Removing inside the loop is safe because the loop updates itself.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-066",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int x : list) {\n        if (x < 0) list.remove(Integer.valueOf(x));\n    }\n}",
+    "explanation": "Removing inside the loop is safe because the loop updates itself.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-067",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer item : list) {\n        if (item < 0) {\n            list.remove(item);\n        }\n    }\n}",
+    "explanation": "Removing inside the loop is safe because the loop updates itself.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-068",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer n : list) {\n        if (n.intValue() < 0) list.remove(n);\n    }\n}",
+    "explanation": "Removing inside the loop is safe because the loop updates itself.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-069",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer x : list) {\n        if (x < 0) list.remove(x);\n    }\n}",
+    "explanation": "Java moves to the next element correctly after a removal.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-070",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int x : list) {\n        if (x < 0) list.remove(Integer.valueOf(x));\n    }\n}",
+    "explanation": "Java moves to the next element correctly after a removal.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-071",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer item : list) {\n        if (item < 0) {\n            list.remove(item);\n        }\n    }\n}",
+    "explanation": "Java moves to the next element correctly after a removal.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-072",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer n : list) {\n        if (n.intValue() < 0) list.remove(n);\n    }\n}",
+    "explanation": "Java moves to the next element correctly after a removal.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-073",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer x : list) {\n        if (x < 0) list.remove(x);\n    }\n}",
+    "explanation": "It is the simplest way and it does not skip anything.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-074",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int x : list) {\n        if (x < 0) list.remove(Integer.valueOf(x));\n    }\n}",
+    "explanation": "It is the simplest way and it does not skip anything.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-075",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer item : list) {\n        if (item < 0) {\n            list.remove(item);\n        }\n    }\n}",
+    "explanation": "It is the simplest way and it does not skip anything.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-076",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer n : list) {\n        if (n.intValue() < 0) list.remove(n);\n    }\n}",
+    "explanation": "It is the simplest way and it does not skip anything.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-077",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer x : list) {\n        if (x < 0) list.remove(x);\n    }\n}",
+    "explanation": "remove only deletes that one value, so the loop just continues.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-078",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (int x : list) {\n        if (x < 0) list.remove(Integer.valueOf(x));\n    }\n}",
+    "explanation": "remove only deletes that one value, so the loop just continues.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-079",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer item : list) {\n        if (item < 0) {\n            list.remove(item);\n        }\n    }\n}",
+    "explanation": "remove only deletes that one value, so the loop just continues.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-080",
+    "task": "Write a Java method that removes all negative numbers from a List<Integer>. Explain how your loop avoids skipping elements or failing.",
+    "code": "void removeNegatives(List<Integer> list) {\n    for (Integer n : list) {\n        if (n.intValue() < 0) list.remove(n);\n    }\n}",
+    "explanation": "remove only deletes that one value, so the loop just continues.",
+    "labels": [
+      "M08"
+    ]
+  },
+  {
+    "id": "SYN-081",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "Each pass makes the search range strictly smaller, so it ends.",
+    "labels": []
+  },
+  {
+    "id": "SYN-082",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) >>> 1;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "Each pass makes the search range strictly smaller, so it ends.",
+    "labels": []
+  },
+  {
+    "id": "SYN-083",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo < a.length && a[lo] == k ? lo : -1;\n}",
+    "explanation": "Each pass makes the search range strictly smaller, so it ends.",
+    "labels": []
+  },
+  {
+    "id": "SYN-084",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int left = 0, right = a.length - 1;\n    while (left <= right) {\n        int m = left + (right - left) / 2;\n        if (a[m] == k) return m;\n        if (k > a[m]) left = m + 1;\n        else right = m - 1;\n    }\n    return -1;\n}",
+    "explanation": "Each pass makes the search range strictly smaller, so it ends.",
+    "labels": []
+  },
+  {
+    "id": "SYN-085",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "The range always holds the key if the key is in the array.",
+    "labels": []
+  },
+  {
+    "id": "SYN-086",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) >>> 1;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "The range always holds the key if the key is in the array.",
+    "labels": []
+  },
+  {
+    "id": "SYN-087",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo < a.length && a[lo] == k ? lo : -1;\n}",
+    "explanation": "The range always holds the key if the key is in the array.",
+    "labels": []
+  },
+  {
+    "id": "SYN-088",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int left = 0, right = a.length - 1;\n    while (left <= right) {\n        int m = left + (right - left) / 2;\n        if (a[m] == k) return m;\n        if (k > a[m]) left = m + 1;\n        else right = m - 1;\n    }\n    return -1;\n}",
+    "explanation": "The range always holds the key if the key is in the array.",
+    "labels": []
+  },
+  {
+    "id": "SYN-089",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "With two elements left, one of them is always removed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-090",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) >>> 1;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "With two elements left, one of them is always removed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-091",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo < a.length && a[lo] == k ? lo : -1;\n}",
+    "explanation": "With two elements left, one of them is always removed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-092",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int left = 0, right = a.length - 1;\n    while (left <= right) {\n        int m = left + (right - left) / 2;\n        if (a[m] == k) return m;\n        if (k > a[m]) left = m + 1;\n        else right = m - 1;\n    }\n    return -1;\n}",
+    "explanation": "With two elements left, one of them is always removed.",
+    "labels": []
+  },
+  {
+    "id": "SYN-093",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "It returns -1 once the range is empty.",
+    "labels": []
+  },
+  {
+    "id": "SYN-094",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) >>> 1;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "It returns -1 once the range is empty.",
+    "labels": []
+  },
+  {
+    "id": "SYN-095",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo < a.length && a[lo] == k ? lo : -1;\n}",
+    "explanation": "It returns -1 once the range is empty.",
+    "labels": []
+  },
+  {
+    "id": "SYN-096",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int left = 0, right = a.length - 1;\n    while (left <= right) {\n        int m = left + (right - left) / 2;\n        if (a[m] == k) return m;\n        if (k > a[m]) left = m + 1;\n        else right = m - 1;\n    }\n    return -1;\n}",
+    "explanation": "It returns -1 once the range is empty.",
+    "labels": []
+  },
+  {
+    "id": "SYN-097",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "The middle element is never looked at twice.",
+    "labels": []
+  },
+  {
+    "id": "SYN-098",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) >>> 1;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "The middle element is never looked at twice.",
+    "labels": []
+  },
+  {
+    "id": "SYN-099",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < k) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo < a.length && a[lo] == k ? lo : -1;\n}",
+    "explanation": "The middle element is never looked at twice.",
+    "labels": []
+  },
+  {
+    "id": "SYN-100",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int left = 0, right = a.length - 1;\n    while (left <= right) {\n        int m = left + (right - left) / 2;\n        if (a[m] == k) return m;\n        if (k > a[m]) left = m + 1;\n        else right = m - 1;\n    }\n    return -1;\n}",
+    "explanation": "The middle element is never looked at twice.",
+    "labels": []
+  },
+  {
+    "id": "SYN-101",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Setting the bound to mid makes the range smaller every time.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-102",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "Setting the bound to mid makes the range smaller every time.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-103",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
+    "explanation": "Setting the bound to mid makes the range smaller every time.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-104",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Setting the bound to mid makes the range smaller every time.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-105",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "It cuts the range in half, so it has to finish.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-106",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "It cuts the range in half, so it has to finish.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-107",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
+    "explanation": "It cuts the range in half, so it has to finish.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-108",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "It cuts the range in half, so it has to finish.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-109",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Keeping mid is fine because lo and hi still move closer.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-110",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "Keeping mid is fine because lo and hi still move closer.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-111",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
+    "explanation": "Keeping mid is fine because lo and hi still move closer.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-112",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Keeping mid is fine because lo and hi still move closer.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-113",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Any update towards the middle shrinks the interval.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-114",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "Any update towards the middle shrinks the interval.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-115",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
+    "explanation": "Any update towards the middle shrinks the interval.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-116",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "Any update towards the middle shrinks the interval.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-117",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "The loop stops because the two bounds keep approaching each other.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-118",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+    "explanation": "The loop stops because the two bounds keep approaching each other.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-119",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return a[lo] == k ? lo : -1;\n}",
+    "explanation": "The loop stops because the two bounds keep approaching each other.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-120",
+    "task": "Implement binary search on a sorted int array in Java. It returns the index of the key, or -1. Explain why your loop always terminates.",
+    "code": "int search(int[] a, int k) {\n    int lo = 0, hi = a.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == k) return mid;\n        if (a[mid] < k) lo = mid;\n        else hi = mid;\n    }\n    return -1;\n}",
+    "explanation": "The loop stops because the two bounds keep approaching each other.",
+    "labels": [
+      "M03"
+    ]
+  },
+  {
+    "id": "SYN-121",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner loop is logarithmic and runs n times, so O(n log n).",
+    "labels": []
+  },
+  {
+    "id": "SYN-122",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner loop is logarithmic and runs n times, so O(n log n).",
+    "labels": []
+  },
+  {
+    "id": "SYN-123",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner loop is logarithmic and runs n times, so O(n log n).",
+    "labels": []
+  },
+  {
+    "id": "SYN-124",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner loop is logarithmic and runs n times, so O(n log n).",
+    "labels": []
+  },
+  {
+    "id": "SYN-125",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner variable is multiplied or divided each step, giving log n steps per outer step.",
+    "labels": []
+  },
+  {
+    "id": "SYN-126",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner variable is multiplied or divided each step, giving log n steps per outer step.",
+    "labels": []
+  },
+  {
+    "id": "SYN-127",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner variable is multiplied or divided each step, giving log n steps per outer step.",
+    "labels": []
+  },
+  {
+    "id": "SYN-128",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "The inner variable is multiplied or divided each step, giving log n steps per outer step.",
+    "labels": []
+  },
+  {
+    "id": "SYN-129",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Total work is n times log n.",
+    "labels": []
+  },
+  {
+    "id": "SYN-130",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Total work is n times log n.",
+    "labels": []
+  },
+  {
+    "id": "SYN-131",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Total work is n times log n.",
+    "labels": []
+  },
+  {
+    "id": "SYN-132",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Total work is n times log n.",
+    "labels": []
+  },
+  {
+    "id": "SYN-133",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is O(n log n) because only the outer loop is linear.",
+    "labels": []
+  },
+  {
+    "id": "SYN-134",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is O(n log n) because only the outer loop is linear.",
+    "labels": []
+  },
+  {
+    "id": "SYN-135",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is O(n log n) because only the outer loop is linear.",
+    "labels": []
+  },
+  {
+    "id": "SYN-136",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is O(n log n) because only the outer loop is linear.",
+    "labels": []
+  },
+  {
+    "id": "SYN-137",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "For each of the n outer steps there are about log n inner steps.",
+    "labels": []
+  },
+  {
+    "id": "SYN-138",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "For each of the n outer steps there are about log n inner steps.",
+    "labels": []
+  },
+  {
+    "id": "SYN-139",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "For each of the n outer steps there are about log n inner steps.",
+    "labels": []
+  },
+  {
+    "id": "SYN-140",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "For each of the n outer steps there are about log n inner steps.",
+    "labels": []
+  },
+  {
+    "id": "SYN-141",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Two nested loops, so the complexity is O(n^2).",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-142",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Two nested loops, so the complexity is O(n^2).",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-143",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Two nested loops, so the complexity is O(n^2).",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-144",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Two nested loops, so the complexity is O(n^2).",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-145",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is quadratic because there is a loop inside a loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-146",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is quadratic because there is a loop inside a loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-147",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is quadratic because there is a loop inside a loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-148",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "It is quadratic because there is a loop inside a loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-149",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Both loops depend on n, so n times n.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-150",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Both loops depend on n, so n times n.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-151",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Both loops depend on n, so n times n.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-152",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Both loops depend on n, so n times n.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-153",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Nested loops always multiply to n squared.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-154",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Nested loops always multiply to n squared.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-155",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Nested loops always multiply to n squared.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-156",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "Nested loops always multiply to n squared.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-157",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "O(n^2), one n for each loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-158",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = n; j > 1; j /= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "O(n^2), one n for each loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-159",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i--) {\n        for (int j = 1; j < n; j *= 3) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "O(n^2), one n for each loop.",
+    "labels": [
+      "M04"
+    ]
+  },
+  {
+    "id": "SYN-160",
+    "task": "State and justify the running time, as a function of n, of this method:\n\nint count(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j < n; j *= 2) {\n            count++;\n        }\n    }\n    return count;\n}\n\nWrite your answer as a short explanation. You may also write code if it helps.",
+    "code": "int count(int n) {\n    int count = 0;\n    for (int a = 0; a < n; a++) {\n        for (int b = 1; b <= n; b *= 2) {\n            count++;\n        }\n    }\n    return count;\n}",
+    "explanation": "O(n^2), one n for each loop.",
+    "labels": [
+      "M04"
+    ]
   }
 ]

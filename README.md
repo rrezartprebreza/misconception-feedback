@@ -235,3 +235,5 @@ Free to use, change and share under the [MIT licence](LICENSE). Contributions ar
 ## Demo data
 
 `src/main/resources/pilot/demo-gold-java.json` and `demo-gold-csharp.json` hold 16 answers each, written and labelled by an AI assistant (ids start with `DEMO-`). They are for testing the pipeline only. They are not student work and their scores must not be reported as study results.
+
+`src/main/resources/pilot/synthetic-gold-java.json` holds 160 synthetic answers (ids `SYN-`), written by an AI assistant from code and explanation templates, with intended labels that still need human checking. Any use in a paper must say they are synthetic. After a pilot run on them, `python3 scripts/plot_results.py <results-dir>` draws the result graphs.
