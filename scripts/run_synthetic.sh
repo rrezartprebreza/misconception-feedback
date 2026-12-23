@@ -4,6 +4,7 @@
 # Needs: .env with the Groq settings, Ollama running with qwen2.5-coder:7b,
 # and: pip install python-docx matplotlib
 set -euo pipefail
+trap 'echo "Stopped. Saved answers are kept."; exit 130' INT
 paper=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 cd "$(dirname "$0")/.."
 out=study-data/synthetic-results
