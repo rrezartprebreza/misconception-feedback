@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs the four models on the synthetic answers, draws the graphs and fills the manuscript.
+#   scripts/run_synthetic.sh path/to/Manuscript_synthetic_INFEDU.docx
+# Needs: .env with the Groq settings, Ollama running with qwen2.5-coder:7b,
+# and: pip install python-docx matplotlib
+set -euo pipefail
+paper=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+cd "$(dirname "$0")/.."
+out=study-data/synthetic-results
+export STUDY_LANGUAGE=java LLM_FALLBACK_MODELS=""
+args="--study.pilot.gold-file=src/main/resources/pilot/synthetic-gold-java.json --study.pilot.results-dir=$out"
+for model in openai/gpt-oss-20b qwen/qwen3.8-27b openai/gpt-oss-120b; do
+  echo "== $model (about 25 minutes on the free Groq plan)"
+  OPENAI_MODEL=$model mvn -q -Popenai spring-boot:run -Dspring-boot.run.profiles=pilot -Dspring-boot.run.arguments="$args"
+done
+echo "== qwen2.5-coder:7b (local)"
+OLLAMA_MODEL=qwen2.5-coder:7b mvn -q spring-boot:run -Dspring-boot.run.profiles=pilot -Dspring-boot.run.arguments="$args --study.pilot.pause-ms=0"
+python3 scripts/plot_results.py "$out"
+python3 scripts/fill_paper.py "$paper" "$out"
